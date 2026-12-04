@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Request a custom baseball card display label from Texican Collects.">
+    <title>Texican Collects | Custom Labels</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/webp" href="images/logo-secondary.webp">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img class="header-logo" src="images/logo-secondary.webp" alt="Texican Collects home">
+        </a>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="guide.html">Collector's Guide</a></li>
+                <li><a href="showcase.html">Card Showcase</a></li>
+                <li><a href="labels.html" aria-current="page">Custom Labels</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <section class="labels-intro">
+            <h1>Custom Baseball Card Labels</h1>
+
+            <p>Personalize your collection with custom display labels designed to complement your favorite baseball
+                cards.</p>
+
+            <p>My label designs combine player information, team colors, and creative graphics to give each card a
+                unique presentation.</p>
+
+            <p class="tagline">Collectors for collectors.</p>
+        </section>
+
+        <section class="content-panel">
+            <h2>Custom Label Examples</h2>
+
+            <div class="label-examples">
+                <figure>
+                    <img src="images/card-01.webp"
+                        alt="Bushido card displayed with a matching red and silver custom label." loading="lazy">
+                    <figcaption>Bushido Design</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/card-02.webp"
+                        alt="Power Dynamics card displayed with a matching fiery custom label." loading="lazy">
+                    <figcaption>Power Dynamics Design</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/card-03.webp"
+                        alt="NPB Stars card displayed with a colorful space-themed custom label." loading="lazy">
+                    <figcaption>NPB Stars Design</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="content-panel form-panel">
+            <h2>Request a Custom Label</h2>
+
+            <p>Complete the form below to describe your custom label preferences. Fields marked with an asterisk (*) are
+                required.</p>
+
+            <p>This demonstration form is part of my academic capstone project. No information is transmitted or stored.
+            </p>
+
+            <form id="label-form" action="#form-complete" method="get">
+                <fieldset>
+                    <legend>Collector Information</legend>
+
+                    <div class="form-group">
+                        <label for="collector-name">Full Name *</label>
+                        <input type="text" id="collector-name" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+
+                        <input type="email" id="email" autocomplete="email"
+                            pattern="[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}"
+                            title="Enter a valid email address, such as collector@example.com."
+                            aria-describedby="email-help" required>
+                        <small id="email-help">
+                            Enter an email address with a domain extension, such as .com or .jp.
+                        </small>
+
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Baseball Card Information</legend>
+
+                    <div class="form-group">
+                        <label for="player">Player Name *</label>
+                        <input type="text" id="player" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Card Year *</label>
+                        <input type="number" id="year" min="1900" max="2026" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manufacturer">Manufacturer *</label>
+                        <select id="manufacturer" required>
+                            <option value="">Select a manufacturer</option>
+                            <option value="topps">Topps</option>
+                            <option value="bbm">BBM</option>
+                            <option value="epoch">EPOCH</option>
+                            <option value="calbee">Calbee</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product">Card Product or Set *</label>
+                        <input type="text" id="product" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Label Design Preferences</legend>
+
+                    <div class="form-group">
+                        <label for="style">Preferred Design Style *</label>
+                        <select id="style" required>
+                            <option value="">Select a design style</option>
+                            <option value="chrome">Chrome and Metallic</option>
+                            <option value="team">Team Colors</option>
+                            <option value="minimal">Minimalist</option>
+                            <option value="card-match">Match Original Card Design</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="details">Additional Design Details</label>
+                        <textarea id="details" rows="5" maxlength="500"
+                            aria-describedby="details-help"></textarea>
+                        <small id="details-help">
+                            Describe preferred colors, graphics, or other design details. Maximum 500 characters.
+                        </small>
+                    </div>
+                </fieldset>
+                <button class="button" id="submit-button" type="submit">
+                    Validate Label Request
+                </button>
+            </form>
+            <p id="form-complete">
+                This demonstration uses built-in HTML validation.
+                No label request is transmitted or stored.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Texican Collects</p>
+        <p>Collectors for collectors.</p>
+    </footer>
+
+
+
+</body>
+
+</html>

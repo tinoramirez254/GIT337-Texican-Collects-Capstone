@@ -1,0 +1,674 @@
+:root {
+    --background: #101010;
+    --surface: #1c1c1c;
+    --text: #f5f5f5;
+    --muted: #cccccc;
+    --accent: #00bfff;
+    --border: #444444;
+    --radius: 8px;
+    --spacing: 1.5rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    padding: 0.75rem;
+    background: var(--accent);
+    color: #000;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #000000;
+    border-bottom: 2px solid var(--accent);
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing);
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--accent);
+}
+
+.tagline {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 900;
+    color: #39d5ff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 1.5rem 0;
+
+    -webkit-text-stroke: 1.25px #041924;
+
+    text-shadow:
+        0 0 4px rgba(0, 191, 255, 0.3);
+}
+
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--accent);
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: box-shadow 0.2s ease;
+}
+
+.button:hover {
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.explore {
+    margin-top: 3rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: var(--spacing);
+}
+
+.feature-card {
+    background: var(--surface);
+    padding: var(--spacing);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--accent);
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background: var(--surface);
+    border-top: 2px solid var(--accent);
+    color: var(--muted);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .hero {
+        padding: 2rem 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* Texican Collects branding */
+
+.header-logo {
+    display: block;
+    width: 80px;
+    height: auto;
+}
+
+.hero-logo {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 0 auto 1.5rem;
+}
+
+.hero {
+    background: #000000;
+}
+
+.site-header {
+    background: #000000;
+}
+
+@media (max-width: 600px) {
+    .header-logo {
+        width: 65px;
+    }
+
+    .hero-logo {
+        max-width: 100%;
+    }
+}
+
+
+/* Brushed metal hero texture */
+
+.hero {
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(0, 140, 255, 0.15),
+            transparent 65%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(
+            135deg,
+            #080808,
+            #252525,
+            #080808
+        );
+
+    border: 1px solid #606060;
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(0, 191, 255, 0.15);
+}
+
+
+/* Collector's Guide layout */
+
+.guide-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--spacing);
+    align-items: start;
+}
+
+.guide-sidebar {
+    position: sticky;
+    top: 1.5rem;
+    background: var(--surface);
+    padding: var(--spacing);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.guide-sidebar h2 {
+    margin-top: 0;
+}
+
+.guide-sidebar nav ul {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.guide-content {
+    min-width: 0;
+}
+
+.content-panel {
+    display: flow-root;
+    background: var(--surface);
+    padding: var(--spacing);
+    margin-bottom: var(--spacing);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    scroll-margin-top: 1.5rem;
+}
+
+.content-panel h2 {
+    margin-top: 0;
+}
+
+/* CSS shape and text wrapping */
+
+.shape-image {
+    float: left;
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    shape-outside: circle(50%);
+    border-radius: 50%;
+    shape-margin: 1rem;
+    margin: 0 1.5rem 1rem 0;
+}
+
+/* Manufacturer comparison table */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.comparison-table caption {
+    color: var(--muted);
+    padding: 1rem;
+    text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.comparison-table thead {
+    background: #003b55;
+    color: #ffffff;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background: #252525;
+}
+
+.comparison-table tbody th {
+    color: var(--accent);
+}
+
+.comparison-table tbody tr:hover {
+    background: #20313b;
+}
+
+/* Responsive guide layout */
+
+@media (max-width: 800px) {
+    .guide-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 480px) {
+    .shape-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.5rem;
+    }
+
+    .content-panel {
+        padding: 1rem;
+    }
+}
+
+
+/* Card Showcase */
+
+.showcase-intro {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+}
+
+.showcase-section {
+    margin-bottom: 3rem;
+}
+
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.showcase-card {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #252525,
+        #101010
+    );
+    border: 1px solid #606060;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.showcase-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+}
+
+.showcase-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    background: #000000;
+}
+
+.showcase-card figcaption {
+    padding: 1.25rem;
+    text-align: center;
+    border-top: 2px solid var(--accent);
+}
+
+.showcase-card h3 {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin: 0 0 0.5rem;
+}
+
+.showcase-card p {
+    margin: 0.25rem 0;
+    color: var(--muted);
+}
+
+.showcase-card .card-product {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.showcase-cta {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Responsive Card Showcase */
+
+@media (max-width: 900px) {
+    .showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .showcase-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .showcase-card:hover {
+        transform: none;
+    }
+}
+
+
+/* Custom Labels page */
+
+.labels-intro {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+}
+
+.label-examples {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.label-examples figure {
+    margin: 0;
+    overflow: hidden;
+    background: #101010;
+    border: 1px solid #606060;
+    border-radius: var(--radius);
+}
+
+.label-examples img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.label-examples figcaption {
+    padding: 1rem;
+    text-align: center;
+    font-weight: bold;
+    color: var(--accent);
+    border-top: 2px solid var(--accent);
+}
+
+/* Custom label request form */
+
+.form-panel {
+    max-width: 850px;
+    margin: 2rem auto;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 2rem;
+    padding: 1.5rem;
+    border: 1px solid #606060;
+    border-radius: var(--radius);
+    background: #151515;
+}
+
+legend {
+    padding: 0 0.75rem;
+    color: var(--accent);
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.85rem;
+    background: #080808;
+    color: #ffffff;
+    border: 1px solid #707070;
+    border-radius: 6px;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-color: var(--accent);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group small {
+    color: var(--muted);
+}
+
+#submit-button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+}
+
+#submit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#form-message:not(:empty) {
+    padding: 1rem;
+    margin-top: 1.5rem;
+    background: #102b20;
+    border: 1px solid #4ade80;
+    border-radius: var(--radius);
+    color: #a7f3c0;
+}
+
+@media (max-width: 600px) {
+    .label-examples {
+        grid-template-columns: 1fr;
+    }
+
+    fieldset {
+        padding: 1rem;
+    }
+
+    #submit-button {
+        width: 100%;
+    }
+}
+
+
+/* Texican Collects SVG divider */
+
+.baseball-divider {
+    max-width: 750px;
+    margin: 2rem auto;
+    text-align: center;
+}
+
+.baseball-divider svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(
+        0 0 6px rgba(0, 191, 255, 0.4)
+    );
+}
+
+.explore {
+    margin-top: 1rem;
+}
+
+/* Mobile-first navigation */
+
+@media (min-width: 601px) {
+    .site-header {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    nav ul {
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+}
